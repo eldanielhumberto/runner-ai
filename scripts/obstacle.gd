@@ -1,3 +1,4 @@
+class_name Obstacle
 extends Area2D
 
 func _physics_process(delta: float) -> void:
@@ -9,3 +10,4 @@ func _on_visible_on_screen_screen_exited() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
 		body.is_dead = true
+		body.visible = false

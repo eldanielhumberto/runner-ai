@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://uytpr3rwx8g4" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://b7rrhayqfaeiw" path="res://square.png" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://bkte3vnlcc71e" path="res://scripts/player.gd" id="2_0wfyh"]
-[ext_resource type="PackedScene" uid="uid://b3fdl2e3lojo7" path="res://scenes/obstacle.tscn" id="3_sugp2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o5qli"]
 size = Vector2(134, 134)
@@ -17,6 +16,43 @@ a = Vector2(2.5973816, 329.87012)
 [node name="Main" type="Node2D" unique_id=1511225099]
 script = ExtResource("1_jyhfs")
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=911223361]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=819584126]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=102408878]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -52.5
+offset_top = 41.0
+offset_right = 52.5
+offset_bottom = 64.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 31
+text = "Generation: 0"
+
+[node name="BestLabel" type="Label" parent="CanvasLayer/Control" unique_id=1610396375]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -101.5
+offset_top = 82.0
+offset_right = 101.5
+offset_bottom = 126.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 31
+text = "Count: 0"
+horizontal_alignment = 1
+
 [node name="floor" type="StaticBody2D" parent="." unique_id=636409699]
 position = Vector2(605, 477)
 scale = Vector2(14.69, 0.22)
@@ -29,10 +65,11 @@ texture = ExtResource("1_o5qli")
 [node name="col" type="CollisionShape2D" parent="floor" unique_id=1698811956]
 shape = SubResource("RectangleShape2D_o5qli")
 
-[node name="T-Rex" type="CharacterBody2D" parent="." unique_id=294648636]
+[node name="T-Rex" type="CharacterBody2D" parent="." unique_id=294648636 groups=["player"]]
 modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
 position = Vector2(115.00001, 413)
 scale = Vector2(0.385, 0.385)
+collision_layer = 2
 script = ExtResource("2_0wfyh")
 metadata/_edit_group_ = true
 
@@ -47,14 +84,216 @@ shape = SubResource("RectangleShape2D_0wfyh")
 [node name="col" type="CollisionShape2D" parent="T-Rex/area" unique_id=845337583]
 shape = SubResource("SegmentShape2D_sraqq")
 
-[node name="Obstacle" parent="." unique_id=605609115 instance=ExtResource("3_sugp2")]
-position = Vector2(1095, 436)
+[node name="T-Rex2" type="CharacterBody2D" parent="." unique_id=381840593 groups=["player"]]
+modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
+position = Vector2(115, 413)
+scale = Vector2(0.385, 0.385)
+collision_layer = 2
+script = ExtResource("2_0wfyh")
+metadata/_edit_group_ = true
+
+[node name="spr" type="Sprite2D" parent="T-Rex2" unique_id=472389510]
+texture = ExtResource("1_o5qli")
+
+[node name="col" type="CollisionShape2D" parent="T-Rex2" unique_id=788860608]
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="area" type="Area2D" parent="T-Rex2" unique_id=1058694201]
+
+[node name="col" type="CollisionShape2D" parent="T-Rex2/area" unique_id=992992665]
+shape = SubResource("SegmentShape2D_sraqq")
+
+[node name="T-Rex3" type="CharacterBody2D" parent="." unique_id=1338732587 groups=["player"]]
+modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
+position = Vector2(115, 413)
+scale = Vector2(0.385, 0.385)
+collision_layer = 2
+script = ExtResource("2_0wfyh")
+metadata/_edit_group_ = true
+
+[node name="spr" type="Sprite2D" parent="T-Rex3" unique_id=1032920521]
+texture = ExtResource("1_o5qli")
+
+[node name="col" type="CollisionShape2D" parent="T-Rex3" unique_id=1281505170]
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="area" type="Area2D" parent="T-Rex3" unique_id=812493585]
+
+[node name="col" type="CollisionShape2D" parent="T-Rex3/area" unique_id=488116034]
+shape = SubResource("SegmentShape2D_sraqq")
+
+[node name="T-Rex4" type="CharacterBody2D" parent="." unique_id=1723102340 groups=["player"]]
+modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
+position = Vector2(115, 413)
+scale = Vector2(0.385, 0.385)
+collision_layer = 2
+script = ExtResource("2_0wfyh")
+metadata/_edit_group_ = true
+
+[node name="spr" type="Sprite2D" parent="T-Rex4" unique_id=1561167658]
+texture = ExtResource("1_o5qli")
+
+[node name="col" type="CollisionShape2D" parent="T-Rex4" unique_id=95890919]
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="area" type="Area2D" parent="T-Rex4" unique_id=1964552352]
+
+[node name="col" type="CollisionShape2D" parent="T-Rex4/area" unique_id=2009524111]
+shape = SubResource("SegmentShape2D_sraqq")
+
+[node name="T-Rex5" type="CharacterBody2D" parent="." unique_id=338033880 groups=["player"]]
+modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
+position = Vector2(115, 413)
+scale = Vector2(0.385, 0.385)
+collision_layer = 2
+script = ExtResource("2_0wfyh")
+metadata/_edit_group_ = true
+
+[node name="spr" type="Sprite2D" parent="T-Rex5" unique_id=855443824]
+texture = ExtResource("1_o5qli")
+
+[node name="col" type="CollisionShape2D" parent="T-Rex5" unique_id=2109917553]
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="area" type="Area2D" parent="T-Rex5" unique_id=769562050]
+
+[node name="col" type="CollisionShape2D" parent="T-Rex5/area" unique_id=166062193]
+shape = SubResource("SegmentShape2D_sraqq")
+
+[node name="T-Rex6" type="CharacterBody2D" parent="." unique_id=821391197 groups=["player"]]
+modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
+position = Vector2(115, 413)
+scale = Vector2(0.385, 0.385)
+collision_layer = 2
+script = ExtResource("2_0wfyh")
+metadata/_edit_group_ = true
+
+[node name="spr" type="Sprite2D" parent="T-Rex6" unique_id=2016569066]
+texture = ExtResource("1_o5qli")
+
+[node name="col" type="CollisionShape2D" parent="T-Rex6" unique_id=1523074084]
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="area" type="Area2D" parent="T-Rex6" unique_id=2073330961]
+
+[node name="col" type="CollisionShape2D" parent="T-Rex6/area" unique_id=2091187690]
+shape = SubResource("SegmentShape2D_sraqq")
+
+[node name="T-Rex7" type="CharacterBody2D" parent="." unique_id=529428244 groups=["player"]]
+modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
+position = Vector2(115, 413)
+scale = Vector2(0.385, 0.385)
+collision_layer = 2
+script = ExtResource("2_0wfyh")
+metadata/_edit_group_ = true
+
+[node name="spr" type="Sprite2D" parent="T-Rex7" unique_id=1848202498]
+texture = ExtResource("1_o5qli")
+
+[node name="col" type="CollisionShape2D" parent="T-Rex7" unique_id=1006381283]
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="area" type="Area2D" parent="T-Rex7" unique_id=1557268996]
+
+[node name="col" type="CollisionShape2D" parent="T-Rex7/area" unique_id=2043668897]
+shape = SubResource("SegmentShape2D_sraqq")
+
+[node name="T-Rex8" type="CharacterBody2D" parent="." unique_id=1286056880 groups=["player"]]
+modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
+position = Vector2(115, 413)
+scale = Vector2(0.385, 0.385)
+collision_layer = 2
+script = ExtResource("2_0wfyh")
+metadata/_edit_group_ = true
+
+[node name="spr" type="Sprite2D" parent="T-Rex8" unique_id=2060419438]
+texture = ExtResource("1_o5qli")
+
+[node name="col" type="CollisionShape2D" parent="T-Rex8" unique_id=139042955]
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="area" type="Area2D" parent="T-Rex8" unique_id=1972955299]
+
+[node name="col" type="CollisionShape2D" parent="T-Rex8/area" unique_id=1868108919]
+shape = SubResource("SegmentShape2D_sraqq")
+
+[node name="T-Rex9" type="CharacterBody2D" parent="." unique_id=1753685802 groups=["player"]]
+modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
+position = Vector2(115, 413)
+scale = Vector2(0.385, 0.385)
+collision_layer = 2
+script = ExtResource("2_0wfyh")
+metadata/_edit_group_ = true
+
+[node name="spr" type="Sprite2D" parent="T-Rex9" unique_id=518867817]
+texture = ExtResource("1_o5qli")
+
+[node name="col" type="CollisionShape2D" parent="T-Rex9" unique_id=1069597610]
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="area" type="Area2D" parent="T-Rex9" unique_id=2143655349]
+
+[node name="col" type="CollisionShape2D" parent="T-Rex9/area" unique_id=131644900]
+shape = SubResource("SegmentShape2D_sraqq")
+
+[node name="T-Rex10" type="CharacterBody2D" parent="." unique_id=400375375 groups=["player"]]
+modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
+position = Vector2(115, 413)
+scale = Vector2(0.385, 0.385)
+collision_layer = 2
+script = ExtResource("2_0wfyh")
+metadata/_edit_group_ = true
+
+[node name="spr" type="Sprite2D" parent="T-Rex10" unique_id=1584058030]
+texture = ExtResource("1_o5qli")
+
+[node name="col" type="CollisionShape2D" parent="T-Rex10" unique_id=1578848684]
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="area" type="Area2D" parent="T-Rex10" unique_id=978069122]
+
+[node name="col" type="CollisionShape2D" parent="T-Rex10/area" unique_id=1287904986]
+shape = SubResource("SegmentShape2D_sraqq")
+
+[node name="T-Rex11" type="CharacterBody2D" parent="." unique_id=491759920 groups=["player"]]
+modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
+position = Vector2(115, 413)
+scale = Vector2(0.385, 0.385)
+collision_layer = 2
+script = ExtResource("2_0wfyh")
+metadata/_edit_group_ = true
+
+[node name="spr" type="Sprite2D" parent="T-Rex11" unique_id=1523220953]
+texture = ExtResource("1_o5qli")
+
+[node name="col" type="CollisionShape2D" parent="T-Rex11" unique_id=1386479944]
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="area" type="Area2D" parent="T-Rex11" unique_id=1427289389]
+
+[node name="col" type="CollisionShape2D" parent="T-Rex11/area" unique_id=2015609649]
+shape = SubResource("SegmentShape2D_sraqq")
 
 [node name="ObstacleSpawnPosition" type="Marker2D" parent="." unique_id=546678182]
 position = Vector2(1207, 436)
 
 [node name="ObstacleSpawnTimer" type="Timer" parent="." unique_id=1255977260]
+wait_time = 1.5
 autostart = true
 
+[node name="IncreaseDifficultyTime" type="Timer" parent="." unique_id=1641671148]
+wait_time = 60.0
+
 [connection signal="area_entered" from="T-Rex/area" to="T-Rex" method="_on_area_area_entered"]
+[connection signal="area_entered" from="T-Rex2/area" to="T-Rex2" method="_on_area_area_entered"]
+[connection signal="area_entered" from="T-Rex3/area" to="T-Rex3" method="_on_area_area_entered"]
+[connection signal="area_entered" from="T-Rex4/area" to="T-Rex4" method="_on_area_area_entered"]
+[connection signal="area_entered" from="T-Rex5/area" to="T-Rex5" method="_on_area_area_entered"]
+[connection signal="area_entered" from="T-Rex6/area" to="T-Rex6" method="_on_area_area_entered"]
+[connection signal="area_entered" from="T-Rex7/area" to="T-Rex7" method="_on_area_area_entered"]
+[connection signal="area_entered" from="T-Rex8/area" to="T-Rex8" method="_on_area_area_entered"]
+[connection signal="area_entered" from="T-Rex9/area" to="T-Rex9" method="_on_area_area_entered"]
+[connection signal="area_entered" from="T-Rex10/area" to="T-Rex10" method="_on_area_area_entered"]
+[connection signal="area_entered" from="T-Rex11/area" to="T-Rex11" method="_on_area_area_entered"]
 [connection signal="timeout" from="ObstacleSpawnTimer" to="." method="_on_obstacle_spawn_timer_timeout"]
+[connection signal="timeout" from="IncreaseDifficultyTime" to="." method="_on_increase_difficulty_time_timeout"]

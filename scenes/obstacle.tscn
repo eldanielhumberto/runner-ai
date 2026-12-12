@@ -8,8 +8,9 @@ load_path = "res://.godot/imported/square.png-51b8b31f216285d75f625619e7157806.c
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
 size = Vector2(52, 52)
 
-[node name="Obstacle" type="Area2D" unique_id=605609115]
+[node name="Obstacle" type="Area2D" unique_id=605609115 groups=["obstacle"]]
 scale = Vector2(0.365, 1)
+collision_mask = 2
 script = ExtResource("1_7ukg5")
 metadata/_edit_group_ = true
 

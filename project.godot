@@ -23,6 +23,11 @@ Globals="*uid://d16r1u50kr5rg"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+obstacle=""
+player=""
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
