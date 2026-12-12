@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b3fdl2e3lojo7"]
+
+[ext_resource type="Script" uid="uid://d2k1ets8v0j7g" path="res://scripts/obstacle.gd" id="1_7ukg5"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0wfyh"]
+load_path = "res://.godot/imported/square.png-51b8b31f216285d75f625619e7157806.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
+size = Vector2(52, 52)
+
+[node name="Obstacle" type="Area2D" unique_id=605609115]
+scale = Vector2(0.365, 1)
+script = ExtResource("1_7ukg5")
+metadata/_edit_group_ = true
+
+[node name="spr" type="Sprite2D" parent="." unique_id=941986614]
+modulate = Color(0.96151835, 4.4520943e-06, 9.62615e-07, 1)
+scale = Vector2(0.385, 0.385)
+texture = SubResource("CompressedTexture2D_0wfyh")
+
+[node name="col" type="CollisionShape2D" parent="." unique_id=1154305183]
+shape = SubResource("RectangleShape2D_sugp2")
+
+[node name="visible_on_screen" type="VisibleOnScreenNotifier2D" parent="." unique_id=1185774007]
+rect = Rect2(-24.65747, -25, 49.31494, 50)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="visible_on_screen" to="." method="_on_visible_on_screen_screen_exited"]

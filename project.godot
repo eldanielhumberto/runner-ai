@@ -14,6 +14,10 @@ config/name="neuronal-dinosaur"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Globals="*uid://d16r1u50kr5rg"
+
 [display]
 
 window/stretch/mode="canvas_items"
@@ -28,3 +32,4 @@ window/stretch/aspect="expand"
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.24637434, 0.5285689, 0.7300475, 1)

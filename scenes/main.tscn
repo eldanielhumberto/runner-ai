@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://xfatjtbclk4f"]
+
+[ext_resource type="Script" uid="uid://uytpr3rwx8g4" path="res://scripts/main.gd" id="1_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://b7rrhayqfaeiw" path="res://square.png" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://bkte3vnlcc71e" path="res://scripts/player.gd" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://b3fdl2e3lojo7" path="res://scenes/obstacle.tscn" id="3_sugp2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o5qli"]
+size = Vector2(134, 134)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
+size = Vector2(136, 134)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_sraqq"]
+a = Vector2(2.5973816, 329.87012)
+
+[node name="Main" type="Node2D" unique_id=1511225099]
+script = ExtResource("1_jyhfs")
+
+[node name="floor" type="StaticBody2D" parent="." unique_id=636409699]
+position = Vector2(605, 477)
+scale = Vector2(14.69, 0.22)
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="spr" type="Sprite2D" parent="floor" unique_id=2147096962]
+texture = ExtResource("1_o5qli")
+
+[node name="col" type="CollisionShape2D" parent="floor" unique_id=1698811956]
+shape = SubResource("RectangleShape2D_o5qli")
+
+[node name="T-Rex" type="CharacterBody2D" parent="." unique_id=294648636]
+modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
+position = Vector2(115.00001, 413)
+scale = Vector2(0.385, 0.385)
+script = ExtResource("2_0wfyh")
+metadata/_edit_group_ = true
+
+[node name="spr" type="Sprite2D" parent="T-Rex" unique_id=1039073396]
+texture = ExtResource("1_o5qli")
+
+[node name="col" type="CollisionShape2D" parent="T-Rex" unique_id=616224928]
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="area" type="Area2D" parent="T-Rex" unique_id=1467408052]
+
+[node name="col" type="CollisionShape2D" parent="T-Rex/area" unique_id=845337583]
+shape = SubResource("SegmentShape2D_sraqq")
+
+[node name="Obstacle" parent="." unique_id=605609115 instance=ExtResource("3_sugp2")]
+position = Vector2(1095, 436)
+
+[node name="ObstacleSpawnPosition" type="Marker2D" parent="." unique_id=546678182]
+position = Vector2(1207, 436)
+
+[node name="ObstacleSpawnTimer" type="Timer" parent="." unique_id=1255977260]
+autostart = true
+
+[connection signal="area_entered" from="T-Rex/area" to="T-Rex" method="_on_area_area_entered"]
+[connection signal="timeout" from="ObstacleSpawnTimer" to="." method="_on_obstacle_spawn_timer_timeout"]
