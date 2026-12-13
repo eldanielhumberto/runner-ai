@@ -67,7 +67,7 @@ shape = SubResource("RectangleShape2D_o5qli")
 
 [node name="T-Rex" type="CharacterBody2D" parent="." unique_id=294648636 groups=["player"]]
 modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
-position = Vector2(115.00001, 413)
+position = Vector2(322.99994, 413)
 scale = Vector2(0.385, 0.385)
 collision_layer = 2
 script = ExtResource("2_0wfyh")
@@ -86,7 +86,7 @@ shape = SubResource("SegmentShape2D_sraqq")
 
 [node name="T-Rex2" type="CharacterBody2D" parent="." unique_id=381840593 groups=["player"]]
 modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
-position = Vector2(115, 413)
+position = Vector2(156, 413)
 scale = Vector2(0.385, 0.385)
 collision_layer = 2
 script = ExtResource("2_0wfyh")
@@ -105,7 +105,7 @@ shape = SubResource("SegmentShape2D_sraqq")
 
 [node name="T-Rex3" type="CharacterBody2D" parent="." unique_id=1338732587 groups=["player"]]
 modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
-position = Vector2(115, 413)
+position = Vector2(191, 413)
 scale = Vector2(0.385, 0.385)
 collision_layer = 2
 script = ExtResource("2_0wfyh")
@@ -124,7 +124,7 @@ shape = SubResource("SegmentShape2D_sraqq")
 
 [node name="T-Rex4" type="CharacterBody2D" parent="." unique_id=1723102340 groups=["player"]]
 modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
-position = Vector2(115, 413)
+position = Vector2(219, 413)
 scale = Vector2(0.385, 0.385)
 collision_layer = 2
 script = ExtResource("2_0wfyh")
@@ -143,7 +143,7 @@ shape = SubResource("SegmentShape2D_sraqq")
 
 [node name="T-Rex5" type="CharacterBody2D" parent="." unique_id=338033880 groups=["player"]]
 modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
-position = Vector2(115, 413)
+position = Vector2(261, 413)
 scale = Vector2(0.385, 0.385)
 collision_layer = 2
 script = ExtResource("2_0wfyh")
@@ -162,7 +162,7 @@ shape = SubResource("SegmentShape2D_sraqq")
 
 [node name="T-Rex6" type="CharacterBody2D" parent="." unique_id=821391197 groups=["player"]]
 modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
-position = Vector2(115, 413)
+position = Vector2(43.000004, 413)
 scale = Vector2(0.385, 0.385)
 collision_layer = 2
 script = ExtResource("2_0wfyh")
@@ -181,7 +181,7 @@ shape = SubResource("SegmentShape2D_sraqq")
 
 [node name="T-Rex7" type="CharacterBody2D" parent="." unique_id=529428244 groups=["player"]]
 modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
-position = Vector2(115, 413)
+position = Vector2(298.99994, 413)
 scale = Vector2(0.385, 0.385)
 collision_layer = 2
 script = ExtResource("2_0wfyh")
@@ -219,7 +219,7 @@ shape = SubResource("SegmentShape2D_sraqq")
 
 [node name="T-Rex9" type="CharacterBody2D" parent="." unique_id=1753685802 groups=["player"]]
 modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
-position = Vector2(115, 413)
+position = Vector2(58.000008, 413)
 scale = Vector2(0.385, 0.385)
 collision_layer = 2
 script = ExtResource("2_0wfyh")
@@ -238,7 +238,7 @@ shape = SubResource("SegmentShape2D_sraqq")
 
 [node name="T-Rex10" type="CharacterBody2D" parent="." unique_id=400375375 groups=["player"]]
 modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
-position = Vector2(115, 413)
+position = Vector2(86.00001, 413)
 scale = Vector2(0.385, 0.385)
 collision_layer = 2
 script = ExtResource("2_0wfyh")
@@ -253,25 +253,6 @@ shape = SubResource("RectangleShape2D_0wfyh")
 [node name="area" type="Area2D" parent="T-Rex10" unique_id=978069122]
 
 [node name="col" type="CollisionShape2D" parent="T-Rex10/area" unique_id=1287904986]
-shape = SubResource("SegmentShape2D_sraqq")
-
-[node name="T-Rex11" type="CharacterBody2D" parent="." unique_id=491759920 groups=["player"]]
-modulate = Color(0.54791963, 0.85963386, 0.5001949, 1)
-position = Vector2(115, 413)
-scale = Vector2(0.385, 0.385)
-collision_layer = 2
-script = ExtResource("2_0wfyh")
-metadata/_edit_group_ = true
-
-[node name="spr" type="Sprite2D" parent="T-Rex11" unique_id=1523220953]
-texture = ExtResource("1_o5qli")
-
-[node name="col" type="CollisionShape2D" parent="T-Rex11" unique_id=1386479944]
-shape = SubResource("RectangleShape2D_0wfyh")
-
-[node name="area" type="Area2D" parent="T-Rex11" unique_id=1427289389]
-
-[node name="col" type="CollisionShape2D" parent="T-Rex11/area" unique_id=2015609649]
 shape = SubResource("SegmentShape2D_sraqq")
 
 [node name="ObstacleSpawnPosition" type="Marker2D" parent="." unique_id=546678182]
@@ -294,6 +275,5 @@ wait_time = 60.0
 [connection signal="area_entered" from="T-Rex8/area" to="T-Rex8" method="_on_area_area_entered"]
 [connection signal="area_entered" from="T-Rex9/area" to="T-Rex9" method="_on_area_area_entered"]
 [connection signal="area_entered" from="T-Rex10/area" to="T-Rex10" method="_on_area_area_entered"]
-[connection signal="area_entered" from="T-Rex11/area" to="T-Rex11" method="_on_area_area_entered"]
 [connection signal="timeout" from="ObstacleSpawnTimer" to="." method="_on_obstacle_spawn_timer_timeout"]
 [connection signal="timeout" from="IncreaseDifficultyTime" to="." method="_on_increase_difficulty_time_timeout"]
